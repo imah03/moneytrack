@@ -1,0 +1,10 @@
+{
+  "elements": {},
+  "imports": [
+    "package:flutter/material.dart",
+    "package:flutter_riverpod/flutter_riverpod.dart",
+    "package:uuid/uuid.dart",
+    "package:moneytrack/core/database/app_database.dart",
+    "package:moneytrack/core/database/database_provider.dart"
+  ]
+}
