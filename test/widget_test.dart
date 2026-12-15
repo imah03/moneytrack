@@ -1,19 +1,19 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:moneytrack/app/app.dart';
+import 'package:moneytrack/features/onboarding/presentation/welcome_screen.dart';
 
 void main() {
-  testWidgets('App shell menampilkan 5 tab bottom navigation', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: MoneyTrackApp()));
-    await tester.pumpAndSettle();
+  // Sejak Pertemuan 2, app dijaga auth gate (butuh DB + secure storage),
+  // jadi widget test hanya memeriksa layar Welcome secara terpisah.
+  testWidgets('Welcome screen menampilkan tombol Mulai', (tester) async {
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: MaterialApp(home: WelcomeScreen()),
+      ),
+    );
 
-    expect(find.byType(NavigationBar), findsOneWidget);
-    expect(find.byType(NavigationDestination), findsNWidgets(5));
-
-    // Pindah ke tab Transaksi
-    await tester.tap(find.text('Transaksi'));
-    await tester.pumpAndSettle();
-    expect(find.text('Coming soon di pertemuan berikutnya'), findsOneWidget);
+    expect(find.text('Mulai'), findsOneWidget);
+    expect(find.text('Tentang aplikasi'), findsOneWidget);
   });
 }

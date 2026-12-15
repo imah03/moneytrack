@@ -13,6 +13,8 @@ dependencies:
 
   # State Management
   flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
   # Routing
   go_router: ^14.2.0
 
@@ -27,10 +29,13 @@ dependencies:
   intl: ^0.19.0
   crypto: ^3.0.3
 
+  # Security (Pertemuan 2)
+  flutter_secure_storage: ^9.2.2
+  local_auth: ^2.3.0
+
   # Icons & Fonts
   cupertino_icons: ^1.0.8
 
-  material_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -39,5 +44,9 @@ dev_dependencies:
   # Code generation
   build_runner: ^2.4.11
   drift_dev: ^2.20.0
+  riverpod_generator: ^2.4.2
+  custom_lint: ^0.6.4
+  riverpod_lint: ^2.3.13
+
 flutter:
   uses-material-design: true

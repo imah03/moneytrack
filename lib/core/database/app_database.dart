@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 
 // Import tabel
 import 'tables/app_profiles.dart';
+import 'tables/workspace_members.dart';
 import 'tables/workspaces.dart';
 
 // Bagian yang akan di-generate oleh build_runner.
@@ -18,7 +19,7 @@ part 'app_database.g.dart';
 ///
 /// Semua akses database HARUS lewat instance AppDatabase ini
 /// (di-inject via Riverpod di Langkah 6).
-@DriftDatabase(tables: [AppProfiles, Workspaces])
+@DriftDatabase(tables: [AppProfiles, Workspaces, WorkspaceMembers])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
@@ -26,7 +27,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   /// Strategi migrasi.
   /// Setiap kali tabel berubah di pertemuan berikutnya,
@@ -39,7 +40,12 @@ class AppDatabase extends _$AppDatabase {
           await customStatement('PRAGMA foreign_keys = ON');
         },
         onUpgrade: (m, from, to) async {
-          // Belum ada migrasi — masih versi 1
+          // Migrasi bertahap: user v1 → v2 hanya eksekusi blok ini.
+          // JANGAN pernah dropAll di sini — itu menghapus data user.
+          if (from < 2) {
+            await m.createTable(workspaceMembers);
+          }
+          // nanti pertemuan 3: if (from < 3) { ... }
         },
         beforeOpen: (details) async {
           // Selalu pastikan foreign_key menyala (juga saat DB sudah ada)
