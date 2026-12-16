@@ -8,7 +8,6 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 /// - Centralize keys — hindari typo string
 class SecureStorage {
   final FlutterSecureStorage _storage;
-
   SecureStorage(this._storage);
 
   static const _kActiveProfileId = 'active_profile_id';
@@ -36,9 +35,12 @@ class SecureStorage {
 }
 
 /// Provider singleton.
+///
+/// Catatan: sejak flutter_secure_storage v10+, opsi
+/// `encryptedSharedPreferences` sudah dihapus (Android otomatis memakai
+/// enkripsi yang lebih baru), jadi AndroidOptions tidak perlu diisi.
 final secureStorageProvider = Provider<SecureStorage>((ref) {
   const storage = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
     iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock),
   );
   return SecureStorage(storage);

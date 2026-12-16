@@ -12,9 +12,10 @@
         "drift",
         "flutter",
         "flutter_riverpod",
+        "flutter_secure_storage",
         "go_router",
         "intl",
-        "material_ui",
+        "local_auth",
         "path",
         "path_provider",
         "sqlite3_flutter_libs",
@@ -96,7 +97,7 @@
     },
     {
       "name": "flutter_lints",
-      "version": "4.0.0",
+      "version": "6.0.0",
       "dependencies": [
         "lints"
       ]
@@ -121,8 +122,32 @@
     },
     {
       "name": "cupertino_icons",
-      "version": "1.0.9",
+      "version": "2.0.0",
       "dependencies": []
+    },
+    {
+      "name": "local_auth",
+      "version": "3.0.3",
+      "dependencies": [
+        "flutter",
+        "local_auth_android",
+        "local_auth_darwin",
+        "local_auth_platform_interface",
+        "local_auth_windows"
+      ]
+    },
+    {
+      "name": "flutter_secure_storage",
+      "version": "11.2.0",
+      "dependencies": [
+        "flutter",
+        "flutter_secure_storage_darwin",
+        "flutter_secure_storage_linux",
+        "flutter_secure_storage_platform_interface",
+        "flutter_secure_storage_web",
+        "flutter_secure_storage_windows",
+        "meta"
+      ]
     },
     {
       "name": "crypto",
@@ -131,7 +156,7 @@
     },
     {
       "name": "intl",
-      "version": "0.19.0",
+      "version": "0.20.3",
       "dependencies": [
         "clock",
         "meta",
@@ -165,10 +190,8 @@
     },
     {
       "name": "sqlite3_flutter_libs",
-      "version": "0.5.42",
-      "dependencies": [
-        "flutter"
-      ]
+      "version": "0.6.0+eol",
+      "dependencies": []
     },
     {
       "name": "drift",
@@ -187,21 +210,25 @@
     },
     {
       "name": "go_router",
-      "version": "14.8.1",
+      "version": "18.2.1",
       "dependencies": [
         "collection",
+        "cupertino_ui",
         "flutter",
         "flutter_web_plugins",
         "logging",
+        "material_ui",
         "meta"
       ]
     },
     {
       "name": "flutter_riverpod",
-      "version": "2.6.1",
+      "version": "3.5.0",
       "dependencies": [
         "collection",
         "flutter",
+        "flutter_test",
+        "material_ui",
         "meta",
         "riverpod",
         "state_notifier"
@@ -555,7 +582,7 @@
     },
     {
       "name": "lints",
-      "version": "4.0.0",
+      "version": "6.1.0",
       "dependencies": []
     },
     {
@@ -578,7 +605,7 @@
     },
     {
       "name": "vector_math",
-      "version": "2.4.4",
+      "version": "2.4.3",
       "dependencies": []
     },
     {
@@ -625,6 +652,91 @@
         "stream_channel",
         "string_scanner",
         "term_glyph"
+      ]
+    },
+    {
+      "name": "local_auth_windows",
+      "version": "2.0.2",
+      "dependencies": [
+        "flutter",
+        "local_auth_platform_interface",
+        "meta"
+      ]
+    },
+    {
+      "name": "local_auth_platform_interface",
+      "version": "1.1.0",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ]
+    },
+    {
+      "name": "local_auth_darwin",
+      "version": "2.1.0",
+      "dependencies": [
+        "flutter",
+        "intl",
+        "local_auth_platform_interface",
+        "meta"
+      ]
+    },
+    {
+      "name": "local_auth_android",
+      "version": "2.3.2",
+      "dependencies": [
+        "flutter",
+        "flutter_plugin_android_lifecycle",
+        "intl",
+        "local_auth_platform_interface",
+        "meta"
+      ]
+    },
+    {
+      "name": "flutter_secure_storage_windows",
+      "version": "4.2.2",
+      "dependencies": [
+        "ffi",
+        "flutter",
+        "flutter_secure_storage_platform_interface",
+        "path",
+        "path_provider",
+        "path_provider_platform_interface",
+        "win32"
+      ]
+    },
+    {
+      "name": "flutter_secure_storage_web",
+      "version": "2.1.1",
+      "dependencies": [
+        "flutter",
+        "flutter_secure_storage_platform_interface",
+        "flutter_web_plugins",
+        "web"
+      ]
+    },
+    {
+      "name": "flutter_secure_storage_platform_interface",
+      "version": "2.1.1",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ]
+    },
+    {
+      "name": "flutter_secure_storage_linux",
+      "version": "3.0.3",
+      "dependencies": [
+        "flutter",
+        "flutter_secure_storage_platform_interface"
+      ]
+    },
+    {
+      "name": "flutter_secure_storage_darwin",
+      "version": "0.4.3",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
       ]
     },
     {
@@ -688,10 +800,33 @@
       "dependencies": []
     },
     {
+      "name": "material_ui",
+      "version": "1.14.0",
+      "dependencies": [
+        "collection",
+        "cupertino_ui",
+        "flutter",
+        "flutter_localizations",
+        "intl",
+        "material_color_utilities",
+        "vector_math"
+      ]
+    },
+    {
       "name": "flutter_web_plugins",
       "version": "0.0.0",
       "dependencies": [
         "flutter"
+      ]
+    },
+    {
+      "name": "cupertino_ui",
+      "version": "1.1.8",
+      "dependencies": [
+        "collection",
+        "flutter",
+        "flutter_localizations",
+        "intl"
       ]
     },
     {
@@ -703,12 +838,17 @@
     },
     {
       "name": "riverpod",
-      "version": "2.6.1",
+      "version": "3.5.0",
       "dependencies": [
+        "async",
+        "clock",
         "collection",
+        "listen",
         "meta",
         "stack_trace",
-        "state_notifier"
+        "state_notifier",
+        "test_api",
+        "uuid"
       ]
     },
     {
@@ -875,6 +1015,22 @@
       ]
     },
     {
+      "name": "flutter_plugin_android_lifecycle",
+      "version": "2.0.35",
+      "dependencies": [
+        "flutter"
+      ]
+    },
+    {
+      "name": "win32",
+      "version": "6.4.0",
+      "dependencies": [
+        "ffi",
+        "ffi_leak_tracker",
+        "meta"
+      ]
+    },
+    {
       "name": "platform",
       "version": "3.2.0",
       "dependencies": [
@@ -925,6 +1081,15 @@
       ]
     },
     {
+      "name": "flutter_localizations",
+      "version": "0.0.0",
+      "dependencies": [
+        "flutter",
+        "intl",
+        "path"
+      ]
+    },
+    {
       "name": "process",
       "version": "5.0.6",
       "dependencies": [
@@ -948,17 +1113,17 @@
       "dependencies": []
     },
     {
+      "name": "ffi_leak_tracker",
+      "version": "0.1.2",
+      "dependencies": [
+        "ffi"
+      ]
+    },
+    {
       "name": "jni_util",
       "version": "1.0.0",
       "dependencies": [
         "path"
-      ]
-    },
-    {
-      "name": "material_ui",
-      "version": "0.0.1",
-      "dependencies": [
-        "flutter"
       ]
     }
   ],

@@ -1,9 +1,0 @@
-{
-  "elements": {},
-  "imports": [
-    "package:flutter/material.dart",
-    "package:flutter_riverpod/flutter_riverpod.dart",
-    "package:moneytrack/app/router/app_router.dart",
-    "package:moneytrack/app/theme/app_theme.dart"
-  ]
-}

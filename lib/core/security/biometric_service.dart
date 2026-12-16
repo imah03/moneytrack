@@ -11,7 +11,6 @@ class BiometricService {
       final canCheck = await _auth.canCheckBiometrics;
       final isSupported = await _auth.isDeviceSupported();
       if (!canCheck || !isSupported) return false;
-
       final available = await _auth.getAvailableBiometrics();
       return available.isNotEmpty;
     } catch (_) {
@@ -20,14 +19,15 @@ class BiometricService {
   }
 
   /// Prompt ke user. Return true jika authenticated.
+  ///
+  /// local_auth 3.x: `AuthenticationOptions` diganti parameter langsung
+  /// (`stickyAuth` -> `persistAcrossBackgrounding`).
   Future<bool> authenticate({required String reason}) async {
     try {
       return await _auth.authenticate(
         localizedReason: reason,
-        options: const AuthenticationOptions(
-          biometricOnly: true,
-          stickyAuth: true,
-        ),
+        biometricOnly: true,
+        persistAcrossBackgrounding: true,
       );
     } catch (_) {
       return false;

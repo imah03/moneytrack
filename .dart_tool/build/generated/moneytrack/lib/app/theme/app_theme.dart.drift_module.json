@@ -1,7 +1,0 @@
-{
-  "elements": {},
-  "imports": [
-    "package:flutter/material.dart",
-    "package:moneytrack/app/theme/app_colors.dart"
-  ]
-}

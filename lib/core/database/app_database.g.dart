@@ -677,16 +677,331 @@ class WorkspacesCompanion extends UpdateCompanion<Workspace> {
   }
 }
 
+class $WorkspaceMembersTable extends WorkspaceMembers
+    with TableInfo<$WorkspaceMembersTable, WorkspaceMember> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WorkspaceMembersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _workspaceIdMeta =
+      const VerificationMeta('workspaceId');
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+      'workspace_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _profileIdMeta =
+      const VerificationMeta('profileId');
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+      'profile_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
+  @override
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+      'role', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+      'status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('active'));
+  static const VerificationMeta _joinedAtMeta =
+      const VerificationMeta('joinedAt');
+  @override
+  late final GeneratedColumn<DateTime> joinedAt = GeneratedColumn<DateTime>(
+      'joined_at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [workspaceId, profileId, role, status, joinedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'workspace_members';
+  @override
+  VerificationContext validateIntegrity(Insertable<WorkspaceMember> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+          _workspaceIdMeta,
+          workspaceId.isAcceptableOrUnknown(
+              data['workspace_id']!, _workspaceIdMeta));
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(_profileIdMeta,
+          profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta));
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('role')) {
+      context.handle(
+          _roleMeta, role.isAcceptableOrUnknown(data['role']!, _roleMeta));
+    } else if (isInserting) {
+      context.missing(_roleMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta,
+          status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    }
+    if (data.containsKey('joined_at')) {
+      context.handle(_joinedAtMeta,
+          joinedAt.isAcceptableOrUnknown(data['joined_at']!, _joinedAtMeta));
+    } else if (isInserting) {
+      context.missing(_joinedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {workspaceId, profileId};
+  @override
+  WorkspaceMember map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WorkspaceMember(
+      workspaceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}workspace_id'])!,
+      profileId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}profile_id'])!,
+      role: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}role'])!,
+      status: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      joinedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}joined_at'])!,
+    );
+  }
+
+  @override
+  $WorkspaceMembersTable createAlias(String alias) {
+    return $WorkspaceMembersTable(attachedDatabase, alias);
+  }
+}
+
+class WorkspaceMember extends DataClass implements Insertable<WorkspaceMember> {
+  final String workspaceId;
+  final String profileId;
+  final String role;
+  final String status;
+  final DateTime joinedAt;
+  const WorkspaceMember(
+      {required this.workspaceId,
+      required this.profileId,
+      required this.role,
+      required this.status,
+      required this.joinedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['workspace_id'] = Variable<String>(workspaceId);
+    map['profile_id'] = Variable<String>(profileId);
+    map['role'] = Variable<String>(role);
+    map['status'] = Variable<String>(status);
+    map['joined_at'] = Variable<DateTime>(joinedAt);
+    return map;
+  }
+
+  WorkspaceMembersCompanion toCompanion(bool nullToAbsent) {
+    return WorkspaceMembersCompanion(
+      workspaceId: Value(workspaceId),
+      profileId: Value(profileId),
+      role: Value(role),
+      status: Value(status),
+      joinedAt: Value(joinedAt),
+    );
+  }
+
+  factory WorkspaceMember.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WorkspaceMember(
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
+      profileId: serializer.fromJson<String>(json['profileId']),
+      role: serializer.fromJson<String>(json['role']),
+      status: serializer.fromJson<String>(json['status']),
+      joinedAt: serializer.fromJson<DateTime>(json['joinedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'workspaceId': serializer.toJson<String>(workspaceId),
+      'profileId': serializer.toJson<String>(profileId),
+      'role': serializer.toJson<String>(role),
+      'status': serializer.toJson<String>(status),
+      'joinedAt': serializer.toJson<DateTime>(joinedAt),
+    };
+  }
+
+  WorkspaceMember copyWith(
+          {String? workspaceId,
+          String? profileId,
+          String? role,
+          String? status,
+          DateTime? joinedAt}) =>
+      WorkspaceMember(
+        workspaceId: workspaceId ?? this.workspaceId,
+        profileId: profileId ?? this.profileId,
+        role: role ?? this.role,
+        status: status ?? this.status,
+        joinedAt: joinedAt ?? this.joinedAt,
+      );
+  WorkspaceMember copyWithCompanion(WorkspaceMembersCompanion data) {
+    return WorkspaceMember(
+      workspaceId:
+          data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      role: data.role.present ? data.role.value : this.role,
+      status: data.status.present ? data.status.value : this.status,
+      joinedAt: data.joinedAt.present ? data.joinedAt.value : this.joinedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorkspaceMember(')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('profileId: $profileId, ')
+          ..write('role: $role, ')
+          ..write('status: $status, ')
+          ..write('joinedAt: $joinedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(workspaceId, profileId, role, status, joinedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WorkspaceMember &&
+          other.workspaceId == this.workspaceId &&
+          other.profileId == this.profileId &&
+          other.role == this.role &&
+          other.status == this.status &&
+          other.joinedAt == this.joinedAt);
+}
+
+class WorkspaceMembersCompanion extends UpdateCompanion<WorkspaceMember> {
+  final Value<String> workspaceId;
+  final Value<String> profileId;
+  final Value<String> role;
+  final Value<String> status;
+  final Value<DateTime> joinedAt;
+  final Value<int> rowid;
+  const WorkspaceMembersCompanion({
+    this.workspaceId = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.role = const Value.absent(),
+    this.status = const Value.absent(),
+    this.joinedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WorkspaceMembersCompanion.insert({
+    required String workspaceId,
+    required String profileId,
+    required String role,
+    this.status = const Value.absent(),
+    required DateTime joinedAt,
+    this.rowid = const Value.absent(),
+  })  : workspaceId = Value(workspaceId),
+        profileId = Value(profileId),
+        role = Value(role),
+        joinedAt = Value(joinedAt);
+  static Insertable<WorkspaceMember> custom({
+    Expression<String>? workspaceId,
+    Expression<String>? profileId,
+    Expression<String>? role,
+    Expression<String>? status,
+    Expression<DateTime>? joinedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (profileId != null) 'profile_id': profileId,
+      if (role != null) 'role': role,
+      if (status != null) 'status': status,
+      if (joinedAt != null) 'joined_at': joinedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WorkspaceMembersCompanion copyWith(
+      {Value<String>? workspaceId,
+      Value<String>? profileId,
+      Value<String>? role,
+      Value<String>? status,
+      Value<DateTime>? joinedAt,
+      Value<int>? rowid}) {
+    return WorkspaceMembersCompanion(
+      workspaceId: workspaceId ?? this.workspaceId,
+      profileId: profileId ?? this.profileId,
+      role: role ?? this.role,
+      status: status ?? this.status,
+      joinedAt: joinedAt ?? this.joinedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (joinedAt.present) {
+      map['joined_at'] = Variable<DateTime>(joinedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorkspaceMembersCompanion(')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('profileId: $profileId, ')
+          ..write('role: $role, ')
+          ..write('status: $status, ')
+          ..write('joinedAt: $joinedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $AppProfilesTable appProfiles = $AppProfilesTable(this);
   late final $WorkspacesTable workspaces = $WorkspacesTable(this);
+  late final $WorkspaceMembersTable workspaceMembers =
+      $WorkspaceMembersTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [appProfiles, workspaces];
+  List<DatabaseSchemaEntity> get allSchemaEntities =>
+      [appProfiles, workspaces, workspaceMembers];
 }
 
 typedef $$AppProfilesTableCreateCompanionBuilder = AppProfilesCompanion
@@ -1047,6 +1362,184 @@ typedef $$WorkspacesTableProcessedTableManager = ProcessedTableManager<
     (Workspace, BaseReferences<_$AppDatabase, $WorkspacesTable, Workspace>),
     Workspace,
     PrefetchHooks Function()>;
+typedef $$WorkspaceMembersTableCreateCompanionBuilder
+    = WorkspaceMembersCompanion Function({
+  required String workspaceId,
+  required String profileId,
+  required String role,
+  Value<String> status,
+  required DateTime joinedAt,
+  Value<int> rowid,
+});
+typedef $$WorkspaceMembersTableUpdateCompanionBuilder
+    = WorkspaceMembersCompanion Function({
+  Value<String> workspaceId,
+  Value<String> profileId,
+  Value<String> role,
+  Value<String> status,
+  Value<DateTime> joinedAt,
+  Value<int> rowid,
+});
+
+class $$WorkspaceMembersTableFilterComposer
+    extends Composer<_$AppDatabase, $WorkspaceMembersTable> {
+  $$WorkspaceMembersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get profileId => $composableBuilder(
+      column: $table.profileId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get role => $composableBuilder(
+      column: $table.role, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get joinedAt => $composableBuilder(
+      column: $table.joinedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$WorkspaceMembersTableOrderingComposer
+    extends Composer<_$AppDatabase, $WorkspaceMembersTable> {
+  $$WorkspaceMembersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get profileId => $composableBuilder(
+      column: $table.profileId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get role => $composableBuilder(
+      column: $table.role, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get joinedAt => $composableBuilder(
+      column: $table.joinedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$WorkspaceMembersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WorkspaceMembersTable> {
+  $$WorkspaceMembersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => column);
+
+  GeneratedColumn<String> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
+
+  GeneratedColumn<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get joinedAt =>
+      $composableBuilder(column: $table.joinedAt, builder: (column) => column);
+}
+
+class $$WorkspaceMembersTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $WorkspaceMembersTable,
+    WorkspaceMember,
+    $$WorkspaceMembersTableFilterComposer,
+    $$WorkspaceMembersTableOrderingComposer,
+    $$WorkspaceMembersTableAnnotationComposer,
+    $$WorkspaceMembersTableCreateCompanionBuilder,
+    $$WorkspaceMembersTableUpdateCompanionBuilder,
+    (
+      WorkspaceMember,
+      BaseReferences<_$AppDatabase, $WorkspaceMembersTable, WorkspaceMember>
+    ),
+    WorkspaceMember,
+    PrefetchHooks Function()> {
+  $$WorkspaceMembersTableTableManager(
+      _$AppDatabase db, $WorkspaceMembersTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WorkspaceMembersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WorkspaceMembersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WorkspaceMembersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> workspaceId = const Value.absent(),
+            Value<String> profileId = const Value.absent(),
+            Value<String> role = const Value.absent(),
+            Value<String> status = const Value.absent(),
+            Value<DateTime> joinedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              WorkspaceMembersCompanion(
+            workspaceId: workspaceId,
+            profileId: profileId,
+            role: role,
+            status: status,
+            joinedAt: joinedAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String workspaceId,
+            required String profileId,
+            required String role,
+            Value<String> status = const Value.absent(),
+            required DateTime joinedAt,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              WorkspaceMembersCompanion.insert(
+            workspaceId: workspaceId,
+            profileId: profileId,
+            role: role,
+            status: status,
+            joinedAt: joinedAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$WorkspaceMembersTable, WorkspaceMember>(table),
+                    BaseReferences<_$AppDatabase, $WorkspaceMembersTable,
+                        WorkspaceMember>(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$WorkspaceMembersTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $WorkspaceMembersTable,
+    WorkspaceMember,
+    $$WorkspaceMembersTableFilterComposer,
+    $$WorkspaceMembersTableOrderingComposer,
+    $$WorkspaceMembersTableAnnotationComposer,
+    $$WorkspaceMembersTableCreateCompanionBuilder,
+    $$WorkspaceMembersTableUpdateCompanionBuilder,
+    (
+      WorkspaceMember,
+      BaseReferences<_$AppDatabase, $WorkspaceMembersTable, WorkspaceMember>
+    ),
+    WorkspaceMember,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1055,4 +1548,6 @@ class $AppDatabaseManager {
       $$AppProfilesTableTableManager(_db, _db.appProfiles);
   $$WorkspacesTableTableManager get workspaces =>
       $$WorkspacesTableTableManager(_db, _db.workspaces);
+  $$WorkspaceMembersTableTableManager get workspaceMembers =>
+      $$WorkspaceMembersTableTableManager(_db, _db.workspaceMembers);
 }

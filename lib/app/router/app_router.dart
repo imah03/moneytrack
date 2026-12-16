@@ -9,7 +9,6 @@ import '../../features/onboarding/presentation/pin_setup_screen.dart';
 import '../../features/onboarding/presentation/pin_unlock_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/profile/presentation/auth_provider.dart';
-import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/profile/presentation/auth_state.dart';
 import '../../features/workspace/presentation/create_workspace_screen.dart';
 
@@ -40,15 +39,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       final authAsync = ref.read(authStateProvider);
       final location = state.matchedLocation;
 
-      // Sedang loading bootstrap → biarkan di splash
-      // (isLoading && !hasValue) = bootstrap pertama. Saat reload karena session
-      // berubah, nilai lama dipakai dulu agar tidak berkedip ke splash.
-      if (authAsync.isLoading && !authAsync.hasValue) {
+      // Sedang loading bootstrap -> biarkan di splash
+      if (authAsync.isLoading) {
         return location == Routes.splash ? null : Routes.splash;
       }
 
-      // Error → tampilkan splash dengan error (atau halaman error nanti)
-      if (authAsync.hasError && !authAsync.hasValue) {
+      // Error -> tampilkan splash dengan error
+      if (authAsync.hasError) {
         return location == Routes.splash ? null : Routes.splash;
       }
 
@@ -56,14 +53,14 @@ final routerProvider = Provider<GoRouter>((ref) {
 
       return switch (auth) {
         AuthLoading() => Routes.splash,
-        AuthNeedsOnboarding() =>
-          _allowed(location, const [
-            Routes.welcome,
-            Routes.createProfile,
-            Routes.pinSetup,
-          ])
-              ? null
-              : Routes.welcome,
+        // FIX: pinSetup harus diizinkan, kalau tidak user terpental ke Welcome
+        AuthNeedsOnboarding() => _allowed(location, const [
+              Routes.welcome,
+              Routes.createProfile,
+              Routes.pinSetup,
+            ])
+            ? null
+            : Routes.welcome,
         AuthNeedsPin() =>
           _allowed(location, const [Routes.pinUnlock])
               ? null
@@ -104,6 +101,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.createWorkspace,
         builder: (_, __) => const CreateWorkspaceScreen(),
       ),
+
       // Main app — 5 tab
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
@@ -140,7 +138,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: Routes.profile,
-              builder: (_, __) => const ProfileScreen(),
+              builder: (_, __) =>
+                  const PlaceholderScreen(title: 'Profil', icon: Icons.person),
             ),
           ]),
         ],
@@ -160,7 +159,7 @@ const _mainAppRoutes = <String>[
 bool _allowed(String location, List<String> allowed) =>
     allowed.contains(location);
 
-/// Bridge Riverpod → GoRouter refreshListenable.
+/// Bridge Riverpod -> GoRouter refreshListenable.
 ///
 /// Setiap kali authStateProvider berubah (login, logout, dsb),
 /// router akan re-run `redirect`.
