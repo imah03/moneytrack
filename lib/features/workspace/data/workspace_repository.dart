@@ -4,10 +4,12 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/database/database_provider.dart';
+import '../../../core/database/seed.dart';
 
 class WorkspaceException implements Exception {
   final String message;
   WorkspaceException(this.message);
+
   @override
   String toString() => message;
 }
@@ -16,11 +18,9 @@ class WorkspaceRepository {
   final AppDatabase _db;
   WorkspaceRepository(this._db);
 
-  /// Membuat workspace baru + insert owner sebagai member.
+  /// Membuat workspace baru + owner sebagai member + seed kategori bawaan.
   ///
-  /// **Atomic transaction**: jika salah satu gagal, semua di-rollback.
-  /// Ini WAJIB karena kalau workspace terbuat tapi member gagal,
-  /// user akan stuck (workspace tanpa akses).
+  /// Atomic transaction: jika salah satu gagal, semua di-rollback.
   Future<Workspace> createWorkspace({
     required String name,
     required String type, // 'personal' | 'family'
@@ -45,6 +45,7 @@ class WorkspaceRepository {
               createdAt: DateTime.now(),
             ),
           );
+
       await _db.into(_db.workspaceMembers).insert(
             WorkspaceMembersCompanion.insert(
               workspaceId: id,
@@ -53,6 +54,9 @@ class WorkspaceRepository {
               joinedAt: DateTime.now(),
             ),
           );
+
+      // TAMBAHAN P3: seed kategori bawaan (di dalam transaksi)
+      await seedDefaultCategories(_db, id);
     });
 
     return (_db.select(_db.workspaces)..where((t) => t.id.equals(id)))
@@ -67,8 +71,8 @@ class WorkspaceRepository {
         _db.workspaceMembers.workspaceId.equalsExp(_db.workspaces.id),
       ),
     ])
-      ..where(_db.workspaceMembers.profileId.equals(profileId)
-          & _db.workspaceMembers.status.equals('active'))
+      ..where(_db.workspaceMembers.profileId.equals(profileId) &
+          _db.workspaceMembers.status.equals('active'))
       ..orderBy([OrderingTerm.asc(_db.workspaces.createdAt)]);
 
     final rows = await query.get();
